@@ -1,0 +1,34 @@
+def diferencias_divididas(x, y):
+    n = len(x)
+    tabla = [[0 for _ in range(n)] for _ in range(n)]
+    for i in range(n):
+        tabla[i][0] = y[i]
+    for j in range(1, n):
+        for i in range(n - j):
+            numerador = tabla[i+1][j-1] - tabla[i][j-1]
+            denominador = x[i+j] - x[i]
+            tabla[i][j] = numerador / denominador
+    return tabla
+
+def polinomio_newton(x, tabla, valor):
+    n = len(x)
+    resultado = tabla[0][0]
+    producto = 1
+    for i in range(1, n):
+        producto *= (valor - x[i-1])
+        resultado += tabla[0][i] * producto
+    return resultado
+
+x = [1, 2, 4]
+y = [2, 3, 5]
+
+tabla = diferencias_divididas(x, y)
+
+print("Tabla de diferencias divididas:")
+for fila in tabla:
+    print(fila)
+
+print("\nPolinomio evaluado en x = 1, 2, 4, 3:")
+for val in [1, 2, 4, 3]:
+    print(f"P({val}) =", polinomio_newton(x, tabla, val))
+    
